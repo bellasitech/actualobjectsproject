@@ -1,41 +1,41 @@
 
 
-const characters = [
-    { name: "Melanie", media: "Regretevator", alt: "melanie drawing", image: "Girl", cost: 15.  },
-    { name: "Battat", media: "Deltarune", alt: "battat drawing", gender: "Guy",  cost: 12 },
-    { name: "Scag", media: "Regretevator", alt: "scag drawing", image: "Girl",  cost: 13 },
-    { name: "Kris", media: "Deltarune", alt: "kris drawing", image: "Non-binary",  cost: 13  },
-    { name: "Gambit", media: "X-men", alt: "gambit drawing", image: "Guy", cost: 13 },
-    { name: "Adachi Rei", media: "Vocal Synth", alt: "rei drawing", image: "Girl", cost: 12 },
-    { name: "Vyren", media: "Astrolina", alt: "vyren drawing", image: "Girl",   cost: 16 },
-    { name: "Valarie Lin", media: "Demon and Alien", alt: "valarie drawing", image: "Girl",  cost: 14 },
-    { name: "Leo", media: "Astrolina", alt: "leo drawing", image: "Guy",  cost: 11 },
-    { name: "hatsune miku", media: "vocal synth", alt: "miku drawing", image: "Girl",   cost: 13 },
-    { name: "Gumi Megpoid", media: "Vocal Synth", alt: "gumi drawing", image: "Girl",    cost: 15 },
-    { name: "Tenna", media: "Deltarune", alt: "Tenna drawing", image: "Guy", cost: 13 },
-    { name: "Rogue", media: "X-men", alt: "rogue drawing", image: "Girl", cost: 11 },
-    { name: "Forest", media: "Astrolina", alt: "forest drawing", image: "Guy",   cost: 13 },
-    { name: "Kasane Teto", media: "Vocal Synth", alt: "teto drawing", image: "Girl",    cost: 14 },
-    { name: "Prototype", media: "Regretevator", alt: "prototype drawing", image: "Non-binary",   cost: 13 },
-    { name: "Queen", media: "Deltarune", alt: "queen drawing", image: "Girl",   cost: 11 },
-    { name: "Alice", media: "Astrolina", alt: "alice drawing", image: "Girl", cost: 13 },
-    { name: "Infected", media: "Regretevator", alt: "infected drawing", image: "Guy",  cost: 16 },
+const electronics = [
+    { name: "CD Player", category: "music", alt: "CD Player", image: "", cost: 15  },
+    { name: "DVD Player", category: "film", alt: "DVD Player", image: "",  cost: 12 },
+    { name: "Vinyl player", category: "music", alt: "Vinyl player", image: "",  cost: 13 },
+    { name: "MP3 player", category: "music", alt: "MP3 player", image: "",  cost: 13  },
+    { name: "Windows 95", category: "computer", alt: "Windows 95", image: "Guy", cost: 13 },
+    { name: "Digital camera", category: "film", alt: "digi cam", image: "Girl", cost: 12 },
+    { name: "Nintendo 3DS", category: "gaming", alt: "nintendo 3Ds", image: "Girl",   cost: 16 },
+    { name: "Wii", category: "gaming", alt: "wii", image: "Girl",  cost: 84 },
+    { name: "Wii U", category: "gaming", alt: "Wii U", image: "Guy",  cost: 71 },
+    { name: "Nintendo 2DS", category: "gaming", alt: "nintendo 2DS", image: "Girl",   cost: 13 },
+    { name: "Headphones", category: "music", alt: "headphones", image: "Girl",    cost: 15 },
+    { name: "Apple tv", category: "film", alt: "Apple tv", image: "Guy", cost: 13 },
+    { name: "iMac g3", category: "computer", alt: "iMac g3", image: "Girl", cost: 11 },
+    { name: "Tamagotchi", category: "gaming", alt: "tamagotchi", image: "Guy",   cost: 13 },
+    { name: "Flip Phone", category: "Vocal Synth", alt: "teto drawing", image: "Girl",    cost: 14 },
+    { name: "Prototype", category: "Regretevator", alt: "prototype drawing", image: "Non-binary",   cost: 13 },
+    { name: "Queen", category: "Deltarune", alt: "queen drawing", image: "Girl",   cost: 11 },
+    { name: "Alice", category: "Astrolina", alt: "alice drawing", image: "Girl", cost: 13 },
+    { name: "Infected", category: "Regretevator", alt: "infected drawing", image: "Guy",  cost: 16 },
     { name: "Kagamine Rin", media: "Vocal Synth", alt: "rin drawing", image: "Girl",   cost: 15 },
 ];
 
 
 const container = document.querySelector(".flex");
-  characters.forEach((character) => {
+  electronics.forEach((item) => {
     container.insertAdjacentHTML(
       "afterbegin",
       ` 
         <div class ="card">
-          <h2 class ="card-title">${character.name}</h2>
+          <h2 class ="card-title">${item.name}</h2>
           <figure>
-            <img class="image" src="${character.image}" alt="${character.alt}">
+            <img class="image" src="${item.image}" alt="${item.alt}">
           </figure>
           <button class="button"> add to cart </button>
-          <p class ="card-price">$${character.cost}</p>
+          <p class ="card-price">$${item.cost}</p>
         </div>
       `
     );
@@ -115,3 +115,15 @@ function sumTotal(cart) {
 }
 
 console.log(sumTotal(cart));
+
+
+function filterByCat(category) {
+  document.querySelectorAll(".card").forEach((card) => {
+    let cardCat = card.getAttribute("data-category");
+    if (cardCat === category || category === "all") {
+      card.style.display = "";
+    } else {
+      card.style.display = "none";
+    }
+    });
+}
