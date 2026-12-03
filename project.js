@@ -29,7 +29,8 @@ electronics.forEach((item) => {
   container.insertAdjacentHTML(
     "afterbegin",
     ` 
-      <div class ="card">
+      <div class ="item-card" data-category="${
+        item.category}" data-title="${item.name}">
         <h2 class ="card-title">${item.name}</h2>
         <figure>
           <img class="image" src="${item.image}" alt="${item.alt}">
@@ -43,9 +44,9 @@ electronics.forEach((item) => {
 
 const filterButtons = {
   all: document.querySelector('[data-category="all"]'),
-  music: document.querySelector('[data-category="music"]'),
-  film: document.querySelector('[data-category="film"]'),
-  gaming: document.querySelector('[data-category="gaming"]'),
+  music: document.querySelector('[data-category="gaming"]'),
+  film: document.querySelector('[data-category="music"]'),
+  gaming: document.querySelector('[data-category="film"]'),
   watches: document.querySelector('[data-category="computer"]'),
 };
 const cards = document.querySelectorAll(".item-card");
@@ -67,85 +68,72 @@ Object.values(filterButtons).forEach((button) => {
 });
 
 
+const cart = [];
+function showCartz(message) {
+  const CartzContainer = document.getElementById("Cartz-container");
+  if (!CartzContainer) return;
 
+  const CartzEl = document.createElement("div");
+  CartzEl.className = "Cartz";
+  CartzEl.innerHTML = `
+      <div class="alert alert-info">
+        <span>${message}</span>
+      </div>
+    `;
 
+  // Insert and then remove after 2 seconds
+  CartzContainer.appendChild(CartzEl);
 
-
-
-
-
-
-function findName(characters, targetname) {
-  const foundCharacter = characters.find((character) => character.name = targetname )
-  return foundCharacter.name;
+  setTimeout(() => {
+    CartzEl.remove();
+  }, 2000);
+}
+function showCart(item) {
+  const cartElement = document.getElementById("cart");
+  if (cartElement.classList.contains("hidden")) {
+    cartElement.classList.remove("hidden");
   }
-function FiltersMedia(characters, search) {
-  const filterCharacter = characters.filter((character)=> character.media === search);
-  return filterCharacter; 
+  const tableBody = document.querySelector(".table-body");
+  tableBody.insertAdjacentHTML(
+    "beforeend",
+    ` <tr>
+        <td>${item.name}</td>
+        <td class="text-right">$${item.price.toFixed(2)}</td>
+      </tr>
+    `
+  );
 }
-function FiltersSpecies(characters, search) {
-  const filterCharacter = characters.filter((character)=> character.species === search);
-  return filterCharacter; 
-}
-function FiltersGender(characters, search) {
-  const filterCharacter = characters.filter((character)=> character.gender === search);
-  return filterCharacter; 
-}
-function FiltersAge(characters, search) {
-  const filterCharacter = characters.filter((character)=> character.age === search);
-  return filterCharacter; 
-}
-function isOC(characters, search) {
-  const filterCharacter = characters.filter((character)=> character.isOC === search);
-  return filterCharacter; 
+function totalCart(cart) {
+  let total = 0;
+  cart.forEach((item) => (total += item.price));
+
+  document.getElementById("Subtotal").textContent = total.toFixed(2);
+  document.getElementById("item-amt").textContent = ` ${cart.length} Items`;
 }
 
-/* console.log(FiltersMedia(characters, "X-men"));
- */
+document.querySelectorAll(".add").forEach((button) => {
+  button.addEventListener("click", (event) => {
+    //console.log(event.target.closest(".card").getAttribute("data-title"));
+    const selectedProduct = event.target
+      .closest(".card")
+      .getAttribute("data-title");
+    const productObj = products.find((prod) => prod.name === selectedProduct);
+    //console.log(productObj);
+    cart.push(productObj);
+    console.log(cart);
+    showCartz(`${productObj.name} added to cart`);
+    showCart(productObj);
+    totalCart(cart);
+  });
+});
 
-const cart = [{}];
-
-function AddCart (characters,item) {
-  const findCharacter = characters.find((character) => character.name === item)
-  cart.push(findCharacter);
-  return((item) + " added to cart");
-}
-console.log(AddCart(characters, "Melanie"))
-console.log(AddCart(characters,"Kris"))
 
 
-function RemoveCart (item) {
-  const findCharacter = characters.find((character) => character.name === item)
-  cart.pop(findCharacter);
-  return((item) + " removed from cart");
-}
+
+
 
 //Create a list of at least 20 items to sell
 //Filter what products are shown with button clicks (clicks added later!)
 //Allow users to add to a cart
 //Remove Items from cart
 //Provide users a total for their purchase
-
-function sumTotal(cart) {
-  let total = 0;
-  cart.forEach((item) => {
-    if (item && typeof item.cost === "number") {
-      total += item.cost;
-    }
-  });
-  return total;
-}
-
-console.log(sumTotal(cart));
-
-
-function filterByCat(category) {
-  document.querySelectorAll(".card").forEach((card) => {
-    let cardCat = card.getAttribute("data-category");
-    if (cardCat === category || category === "all") {
-      card.style.display = "";
-    } else {
-      card.style.display = "none";
-    }
-    });
-}

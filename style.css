@@ -1,5 +1,5 @@
 
-.card {
+.item-card {
     height:30%;
     width: 15%;
     border-style: dashed;
@@ -22,10 +22,13 @@
     
     
 }
-#banner {
+.banner {
     background-color: hsl(221, 88%, 52%);
     height: 50px;
     position: top;
+    font-size: large;
+    font-style: bold;
+    padding-top: 10px;
     text-align: center;
 }
 body {
@@ -57,11 +60,12 @@ body {
 .filter-button {
     width: 80%;
     position: center;
-    margin-top: 9px;
     border-width: 2px;
+    margin: 10px;
+    border-style: inset;
     border-color: hsl(221, 92%, 39%);
     text-align: center;
-    font-size: large;
+    font-size: x-large;
     font-family: "DotGothic16", sans-serif;
     background-color: hsl(221, 92%, 39%);
 }
