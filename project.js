@@ -98,14 +98,14 @@ function showCart(item) {
     "beforeend",
     ` <tr>
         <td>${item.name}</td>
-        <td class="text-right">$${item.price.toFixed(2)}</td>
+        <td class="text-right">$${item.cost.toFixed(2)}</td>
       </tr>
     `
   );
 }
 function totalCart(cart) {
   let total = 0;
-  cart.forEach((item) => (total += item.price));
+  cart.forEach((item) => (total += item.cost));
 
   document.getElementById("Subtotal").textContent = total.toFixed(2);
   document.getElementById("item-amt").textContent = ` ${cart.length} Items`;
@@ -117,7 +117,7 @@ document.querySelectorAll(".add").forEach((button) => {
     const selectedProduct = event.target
       .closest(".card")
       .getAttribute("data-title");
-    const productObj = products.find((prod) => prod.name === selectedProduct);
+    const productObj = electronics.find((prod) => prod.name === selectedProduct);
     //console.log(productObj);
     cart.push(productObj);
     console.log(cart);
