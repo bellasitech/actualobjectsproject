@@ -22,6 +22,10 @@
     
     
 }
+.cart-section {
+    background-color: hsl(221, 88%, 52%);
+    font-family: "DotGothic16", sans-serif;
+}
 .banner {
     background-color: hsl(221, 88%, 52%);
     height: 50px;
