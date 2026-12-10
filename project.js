@@ -36,7 +36,7 @@ electronics.forEach((item) => {
           <img class="image" src="${item.image}" alt="${item.alt}">
         </figure>
         <button class="button"> add to cart </button>
-        <p class ="card-price">$${item.cost}</p>
+        <p class ="card-price">$${item.cost.toFixed(2)}</p>
       </div>
     `
   );
